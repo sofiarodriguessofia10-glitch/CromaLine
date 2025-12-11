@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CromaLine - Sistema Completo</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== ESTILOS GERAIS ========== */
+        :root {
+            --cor-fundo: #0f172a;
+            --cor-card: #1e293b;
+            --cor-destaque: #334155;
+            --cor-verde: #10b981;
+            --cor-vermelho: #ef4444;
+            --cor-azul: #3b82f6;
+            --cor-laranja: #f59e0b;
+            --cor-texto: #e2e8f0;
+            --cor-borda: #475569;
+            --cor-roxo: #8b5cf6;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--cor-fundo);
+            color: var(--cor-texto);
+            min-height: 100vh;
+        }
+        
+        /* ========== PÁGINA DE LOGIN ========== */
+        .login-container {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        .login-box {
+            background: var(--cor-card);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-logo h1 {
+            font-size: 2.2em;
+            color: var(--cor-azul);
+            margin-bottom: 10px;
+        }
+        
+        .login-logo p {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+        
+        .login-form input, .login-form select {
+            width: 100%;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            background: #0f172a;
+            color: var(--cor-texto);
+            font-size: 1em;
+        }
+        
+        .login-form input:focus, .login-form select:focus {
+            outline: none;
+            border-color: var(--cor-azul);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--cor-azul);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .login-btn:hover {
+            background: #2563eb;
+        }
+        
+        .login-links {
+            text-align: center;
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+        
+        .login-links a {
+            color: var(--cor-azul);
+            text-decoration: none;
+        }
+        
+        .login-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .mode-btn {
+            flex: 1;
+            padding: 12px;
+            background: var(--cor-destaque);
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            color: var(--cor-texto);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .mode-btn.active {
+            background: var(--cor-azul);
+            border-color: var(--cor-azul);
+        }
+        
+        /* ========== DASHBOARD ========== */
+        .dashboard-container {
+            display: none;
+        }
+        
+        .dashboard-header {
+            background: var(--cor-card);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--cor-borda);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header-left h1 {
+            font-size: 1.5em;
+            color: var(--cor-azul);
+        }
+        
+        .header-left p {
+            font-size: 0.9em;
+            color: #94a3b8;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--cor-azul);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            padding: 8px 16px;
+            background: transparent;
+            color: var(--cor-texto);
+            border: 1px solid var(--cor-borda);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: var(--cor-vermelho);
+            border-color: var(--cor-vermelho);
+        }
+        
+        /* ========== ABAS ========== */
+        .tabs-container {
+            display: flex;
+            background: var(--cor-card);
+            border-bottom: 1px solid var(--cor-borda);
+            padding: 0 30px;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #94a3b8;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            color: var(--cor-texto);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .tab.active {
+            color: var(--cor-azul);
+            border-bottom: 3px solid var(--cor-azul);
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* ========== CONTEÚDO ========== */
+        .content-container {
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* ========== CONEXÃO ========== */
+        .conexao-box {
+            background: var(--cor-card);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .status-conexao {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .status-online {
+            background: var(--cor-verde);
+            box-shadow: 0 0 10px var(--cor-verde);
+            animation: pulse 2s infinite;
+        }
+        
+        .status-offline {
+            background: var(--cor-vermelho);
+        }
+        
+        .status-simulado {
+            background: var(--cor-roxo);
+            box-shadow: 0 0 10px var(--cor-roxo);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .modo-info {
+            padding: 8px 12px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid var(--cor-roxo);
+            border-radius: 6px;
+            color: var(--cor-roxo);
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .input-group input, .input-group select {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 6px;
+            background: #0f172a;
+            color: var(--cor-texto);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--cor-azul);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        
+        .btn-secondary {
+            background: var(--cor-destaque);
+            color: var(--cor-texto);
+        }
+        
+        .btn-success {
+            background: var(--cor-verde);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--cor-vermelho);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--cor-laranja);
+            color: white;
+        }
+        
+        .btn-roxo {
+            background: var(--cor-roxo);
+            color: white;
+        }
+        
+        /* ========== CARDS DE CONTROLE ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: var(--cor-card);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--cor-borda);
+            border-top: 4px solid;
+        }
+        
+        .card-master { border-color: var(--cor-laranja); }
+        .card-motor { border-color: var(--cor-azul); }
+        .card-verde { border-color: var(--cor-verde); }
+        .card-vermelho { border-color: var(--cor-vermelho); }
+        .card-sensor { border-color: var(--cor-roxo); }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .card-header h3 {
+            font-size: 1.1em;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+        
+        /* ========== ESTATÍSTICAS ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--cor-card);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+        
+        /* ========== GRÁFICO ========== */
+        .chart-container {
+            background: var(--cor-card);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-header h3 {
+            font-size: 1.2em;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+        
+        /* ========== HISTÓRICO ========== */
+        .history-container {
+            background: var(--cor-card);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .history-item {
+            padding: 15px;
+            border-bottom: 1px solid var(--cor-borda);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-info h4 {
+            margin-bottom: 5px;
+            color: var(--cor-texto);
+        }
+        
+        .history-stats {
+            display: flex;
+            gap: 20px;
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+        
+        .history-stats span {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .history-time {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+        
+        /* ========== LOGS ========== */
+        .logs-container {
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #10b981;
+        }
+        
+        .log-entry.error {
+            color: #ef4444;
+        }
+        
+        .log-entry.simulado {
+            color: #8b5cf6;
+        }
+        
+        /* ========== DASHBOARD DO MÊS ========== */
+        .mes-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+            .mes-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .mes-card {
+            background: var(--cor-card);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .mes-card h3 {
+            margin-bottom: 15px;
+            color: var(--cor-texto);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mes-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .mes-stat {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+        
+        .mes-stat .label {
+            font-size: 0.8em;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+        
+        .mes-stat .value {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal {
+            background: var(--cor-card);
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid var(--cor-borda);
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            color: var(--cor-laranja);
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* ========== RESPONSIVO ========== */
+        @media (max-width: 768px) {
+            .content-container {
+                padding: 15px;
+            }
+            
+            .dashboard-header {
+                padding: 15px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .tabs-container {
+                padding: 0;
+                overflow-x: auto;
+            }
+            
+            .tab {
+                padding: 12px 15px;
+                white-space: nowrap;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .btn-group {
+                flex-wrap: wrap;
+            }
+            
+            .history-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .mes-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== PÁGINA DE LOGIN ========== -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1><i class="fas fa-industry"></i> CROMALINE</h1>
+                <p>Sistema de Separação por Cor</p>
+            </div>
+            
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="real">ESP32 Real</button>
+                <button class="mode-btn" data-mode="simulado">Modo Simulado</button>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div id="realModeFields">
+                    <input type="text" id="username" placeholder="Usuário" value="admin" required>
+                    <input type="password" id="password" placeholder="Senha" value="admin123" required>
+                    <input type="text" id="espIp" placeholder="IP do ESP32 (ex: 192.168.1.100)" value="192.168.1.100">
+                </div>
+                
+                <div id="simuladoModeFields" style="display: none;">
+                    <input type="text" id="usernameSimulado" placeholder="Usuário" value="admin" required>
+                    <input type="password" id="passwordSimulado" placeholder="Senha" value="admin123" required>
+                    <select id="simulacaoMode">
+                        <option value="basico">Modo Básico</option>
+                        <option value="avancado">Modo Avançado</option>
+                        <option value="aleatorio">Modo Aleatório</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn">Entrar no Sistema</button>
+            </form>
+            
+            <div class="login-links">
+                <p>Usuário padrão: admin | Senha: admin123</p>
+                <p><i class="fas fa-info-circle"></i> Modo Simulado funciona sem ESP32 físico</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DASHBOARD ========== -->
+    <div id="dashboardPage" class="dashboard-container">
+        <!-- Cabeçalho -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1><i class="fas fa-industry"></i> CROMALINE</h1>
+                <p>Sistema de Separação por Cor</p>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <span id="userName">Administrador</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </header>
+
+        <!-- Abas -->
+        <nav class="tabs-container">
+            <div class="tab active" data-tab="controle">
+                <i class="fas fa-gamepad"></i> Controle
+            </div>
+            <div class="tab" data-tab="dashboard">
+                <i class="fas fa-chart-bar"></i> Dashboard
+            </div>
+            <div class="tab" data-tab="historico">
+                <i class="fas fa-history"></i> Histórico
+            </div>
+        </nav>
+
+        <!-- Conteúdo -->
+        <div class="content-container">
+            <!-- ABA CONTROLE -->
+            <div id="tab-controle" class="tab-content active">
+                <!-- Conexão -->
+                <div class="conexao-box">
+                    <div class="status-conexao">
+                        <span class="status-indicator status-offline" id="statusIndicator"></span>
+                        <span id="statusText">Desconectado</span>
+                    </div>
+                    
+                    <div id="modoSimuladoInfo" class="modo-info">
+                        <i class="fas fa-microchip"></i> Modo Simulado Ativo - Funcionando sem ESP32 físico
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" id="espIpDashboard" placeholder="IP do ESP32" value="192.168.1.100">
+                        <button class="btn btn-primary" id="connectBtn">Conectar</button>
+                        <button class="btn btn-secondary" id="testBtn">Testar</button>
+                        <button class="btn btn-roxo" id="toggleSimulacaoBtn">
+                            <i class="fas fa-robot"></i> Alternar Simulação
+                        </button>
+                        <button class="btn btn-warning" id="disconnectBtn" style="display: none;">
+                            <i class="fas fa-plug"></i> Desconectar
+                        </button>
+                    </div>
+                    
+                    <div id="connectionLog" class="logs-container">
+                        <div class="log-entry">[00:00:00] Sistema iniciado</div>
+                        <div class="log-entry">[00:00:00] Aguardando conexão</div>
+                    </div>
+                </div>
+
+                <!-- Contadores -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalContador">0</div>
+                        <div class="stat-label">Total de Ativações</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="verdeContador">0</div>
+                        <div class="stat-label">Verde</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="vermelhoContador">0</div>
+                        <div class="stat-label">Vermelho</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="simulacaoContador">0</div>
+                        <div class="stat-label">Ciclos Simulados</div>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <div class="cards-grid">
+                    <div class="card card-master">
+                        <div class="card-header">
+                            <i class="fas fa-power-off"></i>
+                            <h3>MASTER</h3>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-success btn-small" onclick="enviarComando('MASTER', 1)">
+                                <i class="fas fa-play"></i> LIGAR
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="enviarComando('MASTER', 0)">
+                                <i class="fas fa-stop"></i> DESLIGAR
+                            </button>
+                        </div>
+                        <div>Status: <span id="masterStatus">OFF</span></div>
+                    </div>
+
+                    <div class="card card-motor">
+                        <div class="card-header">
+                            <i class="fas fa-cogs"></i>
+                            <h3>MOTOR</h3>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-success btn-small" onclick="enviarComando('MOTOR', 1)">
+                                <i class="fas fa-play"></i> LIGAR
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="enviarComando('MOTOR', 0)">
+                                <i class="fas fa-stop"></i> DESLIGAR
+                            </button>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" class="slider" id="velocidadeSlider">
+                            <div>Velocidade: <span id="velocidadeValue">5</span></div>
+                        </div>
+                    </div>
+
+                    <div class="card card-verde">
+                        <div class="card-header">
+                            <i class="fas fa-circle" style="color: #10b981;"></i>
+                            <h3>SERVO VERDE</h3>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-success btn-small" onclick="enviarComando('SERVO_VERDE', 1)">
+                                <i class="fas fa-bolt"></i> ATIVAR
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="enviarComando('SERVO_VERDE', 0)">
+                                <i class="fas fa-times"></i> DESATIVAR
+                            </button>
+                        </div>
+                        <div>Contador: <span id="verdeAtual">0</span></div>
+                    </div>
+
+                    <div class="card card-vermelho">
+                        <div class="card-header">
+                            <i class="fas fa-circle" style="color: #ef4444;"></i>
+                            <h3>SERVO VERMELHO</h3>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-success btn-small" onclick="enviarComando('SERVO_VERMELHO', 1)">
+                                <i class="fas fa-bolt"></i> ATIVAR
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="enviarComando('SERVO_VERMELHO', 0)">
+                                <i class="fas fa-times"></i> DESATIVAR
+                            </button>
+                        </div>
+                        <div>Contador: <span id="vermelhoAtual">0</span></div>
+                    </div>
+
+                    <div class="card card-sensor">
+                        <div class="card-header">
+                            <i class="fas fa-palette"></i>
+                            <h3>SENSOR DE COR</h3>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-success btn-small" onclick="enviarComando('SENSOR', 1)">
+                                <i class="fas fa-eye"></i> LIGAR
+                            </button>
+                            <button class="btn btn-danger btn-small" onclick="enviarComando('SENSOR', 0)">
+                                <i class="fas fa-eye-slash"></i> DESLIGAR
+                            </button>
+                        </div>
+                        <div>Status: <span id="sensorStatus">ON</span></div>
+                    </div>
+                </div>
+                
+                <!-- Controles de Simulação -->
+                <div class="conexao-box" id="controlesSimulacao" style="display: none;">
+                    <h3><i class="fas fa-robot"></i> Controles da Simulação</h3>
+                    <div class="input-group">
+                        <select id="corSimulada">
+                            <option value="verde">Verde</option>
+                            <option value="vermelho">Vermelho</option>
+                            <option value="aleatorio">Aleatório</option>
+                            <option value="ambos">Ambos (sequencial)</option>
+                        </select>
+                        <input type="number" id="intervaloSimulacao" placeholder="Intervalo (ms)" value="2000" min="500" max="10000">
+                        <button class="btn btn-roxo" onclick="iniciarSimulacao()">
+                            <i class="fas fa-play"></i> Iniciar Simulação
+                        </button>
+                        <button class="btn btn-warning" onclick="pararSimulacao()">
+                            <i class="fas fa-stop"></i> Parar Simulação
+                        </button>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-success" onclick="simularAtivacao('verde')">
+                            <i class="fas fa-circle" style="color: #10b981;"></i> Simular Verde
+                        </button>
+                        <button class="btn btn-danger" onclick="simularAtivacao('vermelho')">
+                            <i class="fas fa-circle" style="color: #ef4444;"></i> Simular Vermelho
+                        </button>
+                        <button class="btn btn-secondary" onclick="simularAtivacao('aleatorio')">
+                            <i class="fas fa-random"></i> Simular Aleatório
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA DASHBOARD -->
+            <div id="tab-dashboard" class="tab-content">
+                <!-- Estatísticas -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalDashboard">0</div>
+                        <div class="stat-label">Total de Ativações</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="verdeDashboard">0</div>
+                        <div class="stat-label">Ativações Verde</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="vermelhoDashboard">0</div>
+                        <div class="stat-label">Ativações Vermelho</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="resetsDashboard">0</div>
+                        <div class="stat-label">Resets Realizados</div>
+                    </div>
+                </div>
+
+                <!-- Dashboard do Mês -->
+                <div class="mes-container">
+                    <div class="mes-card">
+                        <h3><i class="fas fa-calendar-week"></i> Estatísticas da Semana</h3>
+                        <div class="mes-stats">
+                            <div class="mes-stat">
+                                <div class="label">Hoje</div>
+                                <div class="value" id="hojeTotal">0</div>
+                            </div>
+                            <div class="mes-stat">
+                                <div class="label">Ontem</div>
+                                <div class="value" id="ontemTotal">0</div>
+                            </div>
+                            <div class="mes-stat">
+                                <div class="label">Média/Dia</div>
+                                <div class="value" id="mediaDia">0</div>
+                            </div>
+                            <div class="mes-stat">
+                                <div class="label">Recorde</div>
+                                <div class="value" id="recordeDia">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mes-card">
+                        <h3><i class="fas fa-calendar-alt"></i> Estatísticas do Mês</h3>
+                        <div class="mes-stats">
+                            <div class="mes-stat">
+                                <div class="label">Este Mês</div>
+                                <div class="value" id="mesAtual">0</div>
+                            </div>
+                            <div class="mes-stat">
+                                <div class="label">Mês Passado</div>
+                                <div class="value" id="mesPassado">0</div>
+                            </div>
+                            <div class="mes-stat">
+                                <div class="label">Média/Dia</div>
+                                <div class="value" id="mediaMes">0</div>
+                            </div>
+                            <div class="mes-stat">
+                                <div class="label">Recorde</div>
+                                <div class="value" id="recordeMes">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico da Semana -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Ativações na Semana</h3>
+                        <button class="btn btn-secondary btn-small" onclick="atualizarGraficoSemana()">
+                            <i class="fas fa-sync-alt"></i> Atualizar
+                        </button>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="graficoSemana"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico do Mês -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-bar"></i> Ativações no Mês</h3>
+                        <button class="btn btn-secondary btn-small" onclick="atualizarGraficoMes()">
+                            <i class="fas fa-sync-alt"></i> Atualizar
+                        </button>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="graficoMes"></canvas>
+                    </div>
+                </div>
+
+                <!-- Controles do Dashboard -->
+                <div style="text-align: center; margin: 30px 0;">
+                    <button class="btn btn-primary" onclick="solicitarDadosESP()" style="margin-right: 10px;">
+                        <i class="fas fa-sync-alt"></i> Atualizar Dados
+                    </button>
+                    <button class="btn btn-warning" onclick="sincronizarContadores()" style="margin-right: 10px;">
+                        <i class="fas fa-sync"></i> Sincronizar Contadores
+                    </button>
+                    <button class="btn btn-warning" onclick="mostrarModalReset()">
+                        <i class="fas fa-trash-alt"></i> Resetar Dados
+                    </button>
+                </div>
+            </div>
+
+            <!-- ABA HISTÓRICO -->
+            <div id="tab-historico" class="tab-content">
+                <div class="history-container">
+                    <h3><i class="fas fa-history"></i> Histórico de Resets</h3>
+                    <p>Registro de todos os resets realizados no sistema</p>
+                    
+                    <div id="historyList" class="history-list">
+                        <!-- Histórico será carregado aqui -->
+                        <div class="history-item">
+                            <div class="history-info">
+                                <h4>Nenhum reset realizado ainda</h4>
+                                <p>Os resets aparecerão aqui quando forem realizados</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button class="btn btn-secondary" onclick="carregarHistorico()">
+                            <i class="fas fa-redo"></i> Recarregar Histórico
+                        </button>
+                        <button class="btn btn-danger" onclick="limparHistorico()" style="margin-left: 10px;">
+                            <i class="fas fa-broom"></i> Limpar Histórico
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL DE RESET ========== -->
+    <div id="resetModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Confirmar Reset</h3>
+            </div>
+            
+            <div class="modal-body">
+                <p>Tem certeza que deseja resetar os dados do dashboard?</p>
+                <p>Esta ação irá:</p>
+                <ul style="margin: 15px 0 15px 20px; color: #94a3b8;">
+                    <li>Zerar os contadores do dashboard</li>
+                    <li>Salvar os dados atuais no histórico</li>
+                    <li>Manter o ESP32 funcionando normalmente</li>
+                </ul>
+                
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 6px; margin: 20px 0;">
+                    <p style="margin-bottom: 5px;">Dados atuais que serão salvos no histórico:</p>
+                    <div style="display: flex; gap: 20px; margin-top: 10px;">
+                        <div>
+                            <div style="font-size: 0.9em; color: #94a3b8;">Total</div>
+                            <div style="font-size: 1.2em; font-weight: bold;" id="modalTotal">0</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.9em; color: #94a3b8;">Verde</div>
+                            <div style="font-size: 1.2em; font-weight: bold;" id="modalVerde">0</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.9em; color: #94a3b8;">Vermelho</div>
+                            <div style="font-size: 1.2em; font-weight: bold;" id="modalVermelho">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="fecharModalReset()">Cancelar</button>
+                <button class="btn btn-warning" onclick="confirmarReset()">Confirmar Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== VARIÁVEIS GLOBAIS ==========
+        let ws = null; // Conexão WebSocket
+        let chartSemana = null; // Gráfico da semana
+        let chartMes = null; // Gráfico do mês
+        let currentUser = null; // Usuário atual
+        let heartbeatInterval = null; // Intervalo para heartbeat
+        let reconexaoTimeout = null; // Timeout para reconexão
+        let isMasterOn = false; // Estado do master
+        let modoSimulado = false; // Modo simulado ativo
+        let simulacaoInterval = null; // Intervalo para simulação automática
+        let ciclosSimulados = 0; // Contador de ciclos simulados
+        let modoSimulacaoSelecionado = 'basico'; // Modo de simulação selecionado
+        
+        // Simulador ESP32 - Estado interno
+        const simuladorESP32 = {
+            master: false,
+            motor: false,
+            sensor: true,
+            velocidade: 5,
+            verde: 0,
+            vermelho: 0,
+            total: 0,
+            automatico: false
+        };
+        
+        // Dados do dashboard
+        let dashboardData = {
+            verde: 0,
+            vermelho: 0,
+            total: 0,
+            resets: 0,
+            hoje: {
+                total: 0,
+                verde: 0,
+                vermelho: 0
+            },
+            historicoMensal: {}
+        };
+        
+        let historicoResets = [];
+
+        // ========== CONTROLE DE LOGIN E MODO ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            let modoAtual = 'real'; // Para rastrear o modo atual na tela de login
+            
+            // Configurar botões de modo
+            const modeBtns = document.querySelectorAll('.mode-btn');
+            modeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    modeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    modoAtual = this.getAttribute('data-mode');
+                    
+                    if (modoAtual === 'real') {
+                        document.getElementById('realModeFields').style.display = 'block';
+                        document.getElementById('simuladoModeFields').style.display = 'none';
+                    } else {
+                        document.getElementById('realModeFields').style.display = 'none';
+                        document.getElementById('simuladoModeFields').style.display = 'block';
+                    }
+                });
+            });
+            
+            // Configurar mudança no select de modo de simulação
+            document.getElementById('simulacaoMode')?.addEventListener('change', function(e) {
+                modoSimulacaoSelecionado = this.value;
+                localStorage.setItem('modo_simulacao', modoSimulacaoSelecionado);
+            });
+            
+            // Configurar formulário de login
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let username, password;
+                
+                // Verificar qual modo está ativo no momento do login
+                const modoAtivo = document.querySelector('.mode-btn.active').getAttribute('data-mode');
+                
+                if (modoAtivo === 'simulado') {
+                    // Modo simulado
+                    username = document.getElementById('usernameSimulado').value;
+                    password = document.getElementById('passwordSimulado').value;
+                    const modo = document.getElementById('simulacaoMode').value;
+                    
+                    // Configurar modo de simulação
+                    modoSimulado = true;
+                    modoSimulacaoSelecionado = modo;
+                    localStorage.setItem('modo_simulacao', modo);
+                    
+                    console.log('Login em modo simulado:', modo);
+                } else {
+                    // Modo real
+                    username = document.getElementById('username').value;
+                    password = document.getElementById('password').value;
+                    modoSimulado = false;
+                }
+                
+                // Credenciais simples
+                if (username === 'admin' && password === 'admin123') {
+                    currentUser = {
+                        name: 'Administrador',
+                        avatar: 'A',
+                        modo: modoSimulado ? 'Simulado' : 'Real'
+                    };
+                    iniciarDashboard();
+                } else {
+                    alert('Credenciais inválidas! Tente admin/admin123');
+                }
+            });
+            
+            // Configurar botões do dashboard
+            document.getElementById('connectBtn').addEventListener('click', function() {
+                if (modoSimulado) {
+                    ativarModoSimulado();
+                } else {
+                    const ip = document.getElementById('espIpDashboard').value;
+                    conectarWebSocket(ip);
+                }
+            });
+            
+            document.getElementById('disconnectBtn').addEventListener('click', function() {
+                if (modoSimulado) {
+                    pararSimulacao();
+                    modoSimulado = false;
+                    document.getElementById('modoSimuladoInfo').style.display = 'none';
+                    document.getElementById('controlesSimulacao').style.display = 'none';
+                    document.getElementById('toggleSimulacaoBtn').innerHTML = '<i class="fas fa-robot"></i> Alternar Simulação';
+                    
+                    const indicator = document.getElementById('statusIndicator');
+                    const text = document.getElementById('statusText');
+                    indicator.className = 'status-indicator status-offline';
+                    text.textContent = 'Desconectado';
+                    text.style.color = '#ef4444';
+                    
+                    document.getElementById('disconnectBtn').style.display = 'none';
+                    
+                    adicionarLog('🔌 Modo Simulado Desativado');
+                    mostrarNotificacao('Modo Simulado desativado', 'info');
+                } else {
+                    desconectarWebSocket();
+                    mostrarNotificacao('Desconectado do ESP32', 'info');
+                    adicionarLog('🔌 Desconectado manualmente');
+                }
+            });
+            
+            document.getElementById('toggleSimulacaoBtn').addEventListener('click', function() {
+                if (modoSimulado) {
+                    // Desativar modo simulado
+                    pararSimulacao();
+                    modoSimulado = false;
+                    document.getElementById('modoSimuladoInfo').style.display = 'none';
+                    document.getElementById('controlesSimulacao').style.display = 'none';
+                    this.innerHTML = '<i class="fas fa-robot"></i> Alternar Simulação';
+                    
+                    const indicator = document.getElementById('statusIndicator');
+                    const text = document.getElementById('statusText');
+                    indicator.className = 'status-indicator status-offline';
+                    text.textContent = 'Desconectado';
+                    text.style.color = '#ef4444';
+                    
+                    adicionarLog('🔌 Modo Simulado Desativado');
+                    mostrarNotificacao('Modo Simulado desativado', 'info');
+                } else {
+                    // Ativar modo simulado
+                    modoSimulado = true;
+                    ativarModoSimulado();
+                }
+            });
+            
+            document.getElementById('testBtn').addEventListener('click', function() {
+                const ip = document.getElementById('espIpDashboard').value;
+                if (!ip) {
+                    mostrarNotificacao('Digite um IP para testar', 'warning');
+                    return;
+                }
+                
+                const img = new Image();
+                img.onload = function() {
+                    mostrarNotificacao('ESP32 encontrado na rede!', 'success');
+                    adicionarLog('✅ ESP32 responde na rede');
+                };
+                img.onerror = function() {
+                    mostrarNotificacao('ESP32 não encontrado', 'error');
+                    adicionarLog('❌ ESP32 não responde');
+                };
+                img.src = `http://${ip}/?t=${Date.now()}`;
+            });
+            
+            // Configurar slider de velocidade
+            const slider = document.getElementById('velocidadeSlider');
+            const valor = document.getElementById('velocidadeValue');
+            
+            slider.addEventListener('input', function() {
+                valor.textContent = this.value;
+            });
+            
+            slider.addEventListener('change', function() {
+                enviarComando('VELOCIDADE', parseInt(this.value));
+            });
+            
+            // Configurar mudança no seletor de cor simulada
+            document.getElementById('corSimulada')?.addEventListener('change', function() {
+                const modo = this.value;
+                if (modo === 'ambos') {
+                    modoSimulacaoSelecionado = 'avancado';
+                } else if (modo === 'aleatorio') {
+                    modoSimulacaoSelecionado = 'aleatorio';
+                } else {
+                    modoSimulacaoSelecionado = 'basico';
+                }
+                localStorage.setItem('modo_simulacao', modoSimulacaoSelecionado);
+            });
+            
+            // Tecla Enter no campo de IP
+            document.getElementById('espIpDashboard').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const ip = this.value;
+                    conectarWebSocket(ip);
+                }
+            });
+            
+            // Carregar dados iniciais
+            carregarDadosLocais();
+            carregarHistorico();
+            
+            // Adicionar log inicial
+            adicionarLog('🚀 Sistema CromaLine inicializado');
+            
+            // Verificar se há conexão salva
+            const ipSalvo = localStorage.getItem('cromaline_ip');
+            if (ipSalvo) {
+                document.getElementById('espIpDashboard').value = ipSalvo;
+            }
+        });
+        
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Deseja realmente sair do sistema?')) {
+                desconectarWebSocket();
+                pararSimulacao();
+                currentUser = null;
+                mostrarLogin();
+            }
+        });
+
+        function mostrarLogin() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboardPage').style.display = 'none';
+        }
+
+        function iniciarDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').style.display = 'block';
+            
+            // Atualizar informações do usuário
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userAvatar').textContent = currentUser.avatar;
+            
+            // Inicializar sistema
+            inicializarTabs();
+            carregarDadosLocais();
+            carregarHistorico();
+            carregarDadosMensais();
+            inicializarGraficoSemana();
+            inicializarGraficoMes();
+            atualizarDashboard();
+            atualizarEstatisticasMes();
+            
+            // Configurar botões específicos do modo
+            if (modoSimulado) {
+                // Se está no modo simulado, ativar imediatamente
+                setTimeout(() => {
+                    ativarModoSimulado();
+                }, 100);
+            } else {
+                // Tentar conexão automática após 1 segundo (modo real)
+                setTimeout(() => {
+                    const ip = document.getElementById('espIpDashboard').value;
+                    if (ip) {
+                        conectarWebSocket(ip);
+                    }
+                }, 1000);
+            }
+        }
+        
+        function ativarModoSimulado() {
+            modoSimulado = true;
+            
+            // Carregar modo de simulação salvo
+            const modoSalvo = localStorage.getItem('modo_simulacao') || 'basico';
+            modoSimulacaoSelecionado = modoSalvo;
+            
+            console.log('Ativando modo simulado:', modoSalvo);
+            
+            // Atualizar seletor de cor simulada baseado no modo
+            const corSimuladaSelect = document.getElementById('corSimulada');
+            if (corSimuladaSelect) {
+                switch(modoSalvo) {
+                    case 'basico':
+                        corSimuladaSelect.value = 'verde';
+                        break;
+                    case 'avancado':
+                        corSimuladaSelect.value = 'ambos';
+                        break;
+                    case 'aleatorio':
+                        corSimuladaSelect.value = 'aleatorio';
+                        break;
+                }
+            }
+            
+            document.getElementById('modoSimuladoInfo').style.display = 'block';
+            document.getElementById('controlesSimulacao').style.display = 'block';
+            document.getElementById('toggleSimulacaoBtn').innerHTML = '<i class="fas fa-microchip"></i> Modo Simulado';
+            
+            // Atualizar status para modo simulado
+            const indicator = document.getElementById('statusIndicator');
+            const text = document.getElementById('statusText');
+            indicator.className = 'status-indicator status-simulado';
+            text.textContent = `Conectado (Simulado - ${modoSalvo.toUpperCase()})`;
+            text.style.color = '#8b5cf6';
+            
+            // Mostrar botão de desconectar
+            document.getElementById('disconnectBtn').style.display = 'inline-block';
+            
+            // Adicionar log
+            adicionarLog(`🎮 Modo Simulado Ativado (${modoSalvo.toUpperCase()})`, 'simulado');
+            mostrarNotificacao(`Modo Simulado Ativado (${modoSalvo.toUpperCase()})!`, 'info');
+            
+            // Atualizar contador de simulação
+            atualizarContadorSimulacao();
+            
+            // Atualizar o simulador ESP32 com os dados do dashboard
+            simuladorESP32.verde = dashboardData.verde;
+            simuladorESP32.vermelho = dashboardData.vermelho;
+            simuladorESP32.total = dashboardData.total;
+            
+            // Atualizar os contadores na interface
+            document.getElementById('verdeContador').textContent = dashboardData.verde;
+            document.getElementById('vermelhoContador').textContent = dashboardData.vermelho;
+            document.getElementById('totalContador').textContent = dashboardData.total;
+        }
+        
+        function atualizarContadorSimulacao() {
+            document.getElementById('simulacaoContador').textContent = ciclosSimulados;
+        }
+
+        // ========== CONTROLE DE ABAS ==========
+        function inicializarTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Remover classe active de todas as abas
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    
+                    // Adicionar classe active à aba selecionada
+                    this.classList.add('active');
+                    document.getElementById(`tab-${tabId}`).classList.add('active');
+                    
+                    // Redimensionar gráficos se necessário
+                    if (tabId === 'dashboard') {
+                        setTimeout(() => {
+                            if (chartSemana) chartSemana.resize();
+                            if (chartMes) chartMes.resize();
+                        }, 100);
+                    }
+                });
+            });
+        }
+
+        // ========== CONEXÃO WEBSOCKET (MODO REAL) ==========
+        function conectarWebSocket(ip) {
+            if (!ip) {
+                adicionarLog('❌ Digite um IP válido', 'error');
+                return;
+            }
+            
+            adicionarLog(`🔌 Conectando ao ${ip}...`);
+            atualizarStatusConexao(false);
+            
+            // Cancelar tentativa de reconexão anterior
+            if (reconexaoTimeout) {
+                clearTimeout(reconexaoTimeout);
+                reconexaoTimeout = null;
+            }
+            
+            // Fechar conexão anterior
+            desconectarWebSocket();
+            
+            // Tentar diferentes URLs
+            const urls = [
+                `ws://${ip}:81`,
+                `ws://${ip}:81/`,
+                `ws://${ip}/ws`,
+                `ws://${ip}:8080`
+            ];
+            
+            tentarConexao(urls, 0);
+        }
+        
+        function desconectarWebSocket() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+            
+            // Parar heartbeat
+            if (heartbeatInterval) {
+                clearInterval(heartbeatInterval);
+                heartbeatInterval = null;
+            }
+            
+            // Esconder botão de desconectar
+            document.getElementById('disconnectBtn').style.display = 'none';
+        }
+        
+        function tentarConexao(urls, index) {
+            if (index >= urls.length) {
+                adicionarLog('❌ Todas as conexões falharam', 'error');
+                atualizarStatusConexao(false);
+                
+                // Oferecer modo simulado
+                if (confirm('Não foi possível conectar ao ESP32. Deseja ativar o modo simulado?')) {
+                    modoSimulado = true;
+                    ativarModoSimulado();
+                } else {
+                    // Tentar reconectar após 10 segundos
+                    reconexaoTimeout = setTimeout(() => {
+                        const ip = document.getElementById('espIpDashboard').value;
+                        if (ip) {
+                            adicionarLog('🔄 Tentando reconectar...');
+                            conectarWebSocket(ip);
+                        }
+                    }, 10000);
+                }
+                return;
+            }
+            
+            const url = urls[index];
+            adicionarLog(`🔄 Tentando: ${url}`);
+            
+            try {
+                ws = new WebSocket(url);
+                
+                // Timeout de conexão
+                const timeout = setTimeout(() => {
+                    if (ws && ws.readyState === WebSocket.CONNECTING) {
+                        adicionarLog(`⏱️ Timeout: ${url}`, 'error');
+                        ws.close();
+                        setTimeout(() => tentarConexao(urls, index + 1), 500);
+                    }
+                }, 5000);
+                
+                ws.onopen = function() {
+                    clearTimeout(timeout);
+                    adicionarLog(`✅ Conectado via: ${url}`);
+                    mostrarNotificacao('Conectado ao ESP32!', 'success');
+                    atualizarStatusConexao(true);
+                    
+                    // Mostrar botão de desconectar
+                    document.getElementById('disconnectBtn').style.display = 'inline-block';
+                    
+                    // Iniciar heartbeat para manter a conexão
+                    iniciarHeartbeat();
+                    
+                    // Solicitar status atual
+                    setTimeout(() => enviarComando('GET_STATUS', 1), 500);
+                };
+                
+                ws.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        processarMensagemESP(data);
+                    } catch (e) {
+                        console.error('Erro ao processar mensagem:', e);
+                    }
+                };
+                
+                ws.onerror = function(error) {
+                    clearTimeout(timeout);
+                    console.error('Erro WebSocket:', error);
+                };
+                
+                ws.onclose = function(event) {
+                    clearTimeout(timeout);
+                    
+                    if (ws && ws.readyState !== WebSocket.CONNECTING) {
+                        adicionarLog('❌ Conexão fechada', 'error');
+                        atualizarStatusConexao(false);
+                        
+                        // Esconder botão de desconectar
+                        document.getElementById('disconnectBtn').style.display = 'none';
+                        
+                        // Parar heartbeat
+                        if (heartbeatInterval) {
+                            clearInterval(heartbeatInterval);
+                            heartbeatInterval = null;
+                        }
+                        
+                        // Tentar reconectar após 5 segundos (apenas se não foi desconexão manual)
+                        if (!event.wasClean) {
+                            reconexaoTimeout = setTimeout(() => {
+                                const ip = document.getElementById('espIpDashboard').value;
+                                if (ip) {
+                                    adicionarLog('🔄 Tentando reconectar...');
+                                    conectarWebSocket(ip);
+                                }
+                            }, 5000);
+                        }
+                    }
+                };
+            } catch (e) {
+                console.error('Erro ao criar WebSocket:', e);
+                setTimeout(() => tentarConexao(urls, index + 1), 500);
+            }
+        }
+        
+        function processarMensagemESP(data) {
+            if (data.tipo === 'status') {
+                atualizarDadosControle(data);
+                atualizarDadosDashboard(data);
+                // Atualizar gráficos quando receber status
+                atualizarGraficos();
+            } else if (data.tipo === 'atualizacao') {
+                // ATUALIZAÇÃO: Sempre atualiza contadores, independente do master
+                atualizarContadores(data);
+                
+                // Log adicional se for automático
+                if (isMasterOn) {
+                    adicionarLog('🔄 Atualização automática recebida');
+                }
+            } else if (data.tipo === 'contagem') {
+                // Dados diretos de contagem
+                if (data.verde !== undefined && data.vermelho !== undefined) {
+                    processarContagemAutomatica(data.verde, data.vermelho);
+                }
+            } else if (data.tipo === 'ativacao_individual') {
+                // Nova mensagem para ativações individuais
+                if (data.servo === 'verde' || data.servo === 'vermelho') {
+                    registrarAtivacao(data.servo, isMasterOn);
+                }
+            }
+        }
+        
+        function iniciarHeartbeat() {
+            // Parar heartbeat anterior se existir
+            if (heartbeatInterval) {
+                clearInterval(heartbeatInterval);
+            }
+            
+            // Enviar ping a cada 30 segundos para manter conexão ativa
+            heartbeatInterval = setInterval(() => {
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                    // Enviar comando PING (o ESP32 pode ignorar ou responder)
+                    enviarComandoSilencioso('PING', 1);
+                }
+            }, 30000);
+        }
+        
+        function atualizarStatusConexao(conectado) {
+            const indicator = document.getElementById('statusIndicator');
+            const text = document.getElementById('statusText');
+            
+            if (conectado) {
+                indicator.className = 'status-indicator status-online';
+                text.textContent = 'Conectado';
+                text.style.color = '#10b981';
+            } else {
+                indicator.className = 'status-indicator status-offline';
+                text.textContent = 'Desconectado';
+                text.style.color = '#ef4444';
+            }
+        }
+        
+        function adicionarLog(mensagem, tipo = 'normal') {
+            const logContainer = document.getElementById('connectionLog');
+            const agora = new Date();
+            const hora = agora.getHours().toString().padStart(2, '0');
+            const minuto = agora.getMinutes().toString().padStart(2, '0');
+            const segundo = agora.getSeconds().toString().padStart(2, '0');
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${tipo === 'error' ? 'error' : ''} ${tipo === 'simulado' ? 'simulado' : ''}`;
+            logEntry.textContent = `[${hora}:${minuto}:${segundo}] ${mensagem}`;
+            
+            logContainer.insertBefore(logEntry, logContainer.firstChild);
+            
+            // Manter apenas os últimos 10 logs
+            if (logContainer.children.length > 10) {
+                logContainer.removeChild(logContainer.lastChild);
+            }
+            
+            // Scroll automático para o topo
+            logContainer.scrollTop = 0;
+        }
+
+        // ========== ENVIO DE COMANDOS ==========
+        function enviarComando(comando, valor) {
+            if (modoSimulado) {
+                // Processar comando no simulador
+                processarComandoSimulado(comando, valor);
+                return;
+            }
+            
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                mostrarNotificacao('Não conectado ao ESP32', 'error');
+                adicionarLog('⚠️ Tentando reconectar...');
+                const ip = document.getElementById('espIpDashboard').value;
+                if (ip) conectarWebSocket(ip);
+                return;
+            }
+            
+            const mensagem = JSON.stringify({ comando, valor });
+            ws.send(mensagem);
+            
+            adicionarLog(`📤 ${comando} = ${valor}`);
+            
+            // Tratamento especial para alguns comandos
+            processarComandoLocal(comando, valor);
+        }
+        
+        function enviarComandoSilencioso(comando, valor) {
+            if (!ws || ws.readyState !== WebSocket.OPEN) {
+                return;
+            }
+            
+            const mensagem = JSON.stringify({ comando, valor });
+            ws.send(mensagem);
+        }
+        
+        // ========== SIMULADOR ESP32 ==========
+        function processarComandoSimulado(comando, valor) {
+            adicionarLog(`🤖 ${comando} = ${valor} (Simulado)`, 'simulado');
+            
+            // Atualizar estado do simulador
+            switch(comando) {
+                case 'MASTER':
+                    simuladorESP32.master = valor === 1;
+                    isMasterOn = simuladorESP32.master;
+                    document.getElementById('masterStatus').textContent = isMasterOn ? 'ON' : 'OFF';
+                    document.getElementById('masterStatus').style.color = isMasterOn ? '#10b981' : '#ef4444';
+                    
+                    if (isMasterOn) {
+                        adicionarLog('✅ Master LIGADO - Modo Automático Ativo (Simulado)', 'simulado');
+                        mostrarNotificacao('Sistema em modo automático (Simulado)', 'success');
+                        
+                        // Iniciar simulação automática se master ligado
+                        if (!simulacaoInterval) {
+                            iniciarSimulacaoAutomatica();
+                        }
+                    } else {
+                        adicionarLog('⏸️ Master DESLIGADO - Modo Manual (Simulado)', 'simulado');
+                        mostrarNotificacao('Sistema em modo manual (Simulado)', 'warning');
+                        
+                        // Parar simulação automática
+                        pararSimulacao();
+                    }
+                    break;
+                    
+                case 'MOTOR':
+                    simuladorESP32.motor = valor === 1;
+                    mostrarNotificacao(`Motor ${simuladorESP32.motor ? 'LIGADO' : 'DESLIGADO'} (Simulado)`, 'info');
+                    break;
+                    
+                case 'SENSOR':
+                    simuladorESP32.sensor = valor === 1;
+                    document.getElementById('sensorStatus').textContent = simuladorESP32.sensor ? 'ON' : 'OFF';
+                    document.getElementById('sensorStatus').style.color = simuladorESP32.sensor ? '#10b981' : '#ef4444';
+                    break;
+                    
+                case 'VELOCIDADE':
+                    simuladorESP32.velocidade = valor;
+                    document.getElementById('velocidadeValue').textContent = valor;
+                    break;
+                    
+                case 'SERVO_VERDE':
+                    if (valor === 1) {
+                        simularAtivacao('verde');
+                    }
+                    break;
+                    
+                case 'SERVO_VERMELHO':
+                    if (valor === 1) {
+                        simularAtivacao('vermelho');
+                    }
+                    break;
+                    
+                case 'GET_STATUS':
+                    // Enviar status simulado
+                    setTimeout(() => {
+                        enviarStatusSimulado();
+                    }, 100);
+                    break;
+            }
+            
+            // Processar comando local também
+            processarComandoLocal(comando, valor);
+        }
+        
+        function enviarStatusSimulado() {
+            // Simular envio de status do ESP32
+            const status = {
+                tipo: 'status',
+                master: simuladorESP32.master ? 1 : 0,
+                motor: simuladorESP32.motor ? 1 : 0,
+                sensor: simuladorESP32.sensor ? 1 : 0,
+                velocidade: simuladorESP32.velocidade,
+                verde: simuladorESP32.verde,
+                vermelho: simuladorESP32.vermelho,
+                total: simuladorESP32.total
+            };
+            
+            processarMensagemESP(status);
+        }
+        
+        // ========== SIMULAÇÃO DE ATIVAÇÕES ==========
+        function simularAtivacao(cor) {
+            let corFinal = cor;
+            
+            if (cor === 'aleatorio') {
+                corFinal = Math.random() > 0.5 ? 'verde' : 'vermelho';
+            }
+            
+            // Incrementar contador do simulador
+            if (corFinal === 'verde') {
+                simuladorESP32.verde++;
+            } else {
+                simuladorESP32.vermelho++;
+            }
+            simuladorESP32.total = simuladorESP32.verde + simuladorESP32.vermelho;
+            
+            // Registrar ativação no sistema
+            registrarAtivacao(corFinal, isMasterOn);
+            
+            // Incrementar ciclos simulados
+            ciclosSimulados++;
+            atualizarContadorSimulacao();
+            
+            // Log
+            adicionarLog(`🎯 Ativação ${corFinal.toUpperCase()} simulada`, 'simulado');
+            
+            // Atualizar contadores na interface
+            document.getElementById('verdeContador').textContent = simuladorESP32.verde;
+            document.getElementById('vermelhoContador').textContent = simuladorESP32.vermelho;
+            document.getElementById('totalContador').textContent = simuladorESP32.total;
+            document.getElementById('verdeAtual').textContent = simuladorESP32.verde;
+            document.getElementById('vermelhoAtual').textContent = simuladorESP32.vermelho;
+            
+            // Enviar atualização simulada
+            if (isMasterOn) {
+                setTimeout(() => {
+                    const atualizacao = {
+                        tipo: 'atualizacao',
+                        verde: simuladorESP32.verde,
+                        vermelho: simuladorESP32.vermelho
+                    };
+                    processarMensagemESP(atualizacao);
+                }, 300);
+            }
+        }
+        
+        function iniciarSimulacao() {
+            const intervalo = parseInt(document.getElementById('intervaloSimulacao').value) || 2000;
+            
+            // Usar o modo de simulação salvo
+            let modo = document.getElementById('corSimulada').value;
+            
+            // Se estiver no modo avançado, garantir que seja 'ambos'
+            if (modoSimulacaoSelecionado === 'avancado') {
+                modo = 'ambos';
+                document.getElementById('corSimulada').value = 'ambos';
+            }
+            
+            if (simulacaoInterval) {
+                clearInterval(simulacaoInterval);
+            }
+            
+            simulacaoInterval = setInterval(() => {
+                if (modo === 'ambos') {
+                    // Alterna entre verde e vermelho sequencialmente
+                    const ultimaCor = localStorage.getItem('ultima_cor_simulada') || 'vermelho';
+                    const proximaCor = ultimaCor === 'verde' ? 'vermelho' : 'verde';
+                    simularAtivacao(proximaCor);
+                    localStorage.setItem('ultima_cor_simulada', proximaCor);
+                } else {
+                    simularAtivacao(modo);
+                }
+            }, intervalo);
+            
+            adicionarLog(`⏱️ Simulação iniciada (${intervalo}ms) - Modo: ${modo}`, 'simulado');
+            mostrarNotificacao(`Simulação iniciada (${modo.toUpperCase()})`, 'success');
+        }
+        
+        function pararSimulacao() {
+            if (simulacaoInterval) {
+                clearInterval(simulacaoInterval);
+                simulacaoInterval = null;
+                adicionarLog('⏹️ Simulação parada', 'simulado');
+                mostrarNotificacao('Simulação parada', 'warning');
+            }
+        }
+        
+        function iniciarSimulacaoAutomatica() {
+            if (!simulacaoInterval && isMasterOn) {
+                const intervalo = 1500 + Math.random() * 2000; // Entre 1.5 e 3.5 segundos
+                simulacaoInterval = setInterval(() => {
+                    // Simular detecção aleatória de cores baseada no modo selecionado
+                    let cor;
+                    if (modoSimulacaoSelecionado === 'avancado') {
+                        // Modo avançado: alterna sequencialmente
+                        const ultimaCor = localStorage.getItem('ultima_cor_automatica') || 'vermelho';
+                        cor = ultimaCor === 'verde' ? 'vermelho' : 'verde';
+                        localStorage.setItem('ultima_cor_automatica', cor);
+                    } else if (modoSimulacaoSelecionado === 'aleatorio') {
+                        // Modo aleatório: escolhe aleatoriamente
+                        cor = Math.random() > 0.5 ? 'verde' : 'vermelho';
+                    } else {
+                        // Modo básico: principalmente verde
+                        cor = Math.random() > 0.3 ? 'verde' : 'vermelho';
+                    }
+                    simularAtivacao(cor);
+                }, intervalo);
+                
+                adicionarLog(`🤖 Simulação automática iniciada (${Math.round(intervalo)}ms) - Modo: ${modoSimulacaoSelecionado}`, 'simulado');
+            }
+        }
+        
+        // ========== FUNÇÕES RESTANTES ==========
+        function processarComandoLocal(comando, valor) {
+            if (comando === 'MASTER') {
+                isMasterOn = valor === 1;
+                document.getElementById('masterStatus').textContent = isMasterOn ? 'ON' : 'OFF';
+                document.getElementById('masterStatus').style.color = isMasterOn ? '#10b981' : '#ef4444';
+                
+                if (isMasterOn && modoSimulado) {
+                    iniciarSimulacaoAutomatica();
+                } else if (!isMasterOn && modoSimulado) {
+                    pararSimulacao();
+                }
+            }
+            
+            if (comando === 'VELOCIDADE') {
+                document.getElementById('velocidadeValue').textContent = valor;
+            }
+        }
+        
+        function registrarAtivacao(tipo, automatico = false) {
+            const agora = new Date();
+            
+            if (tipo === 'verde') {
+                dashboardData.verde++;
+                dashboardData.hoje.verde++;
+            } else {
+                dashboardData.vermelho++;
+                dashboardData.hoje.vermelho++;
+            }
+            
+            dashboardData.total++;
+            dashboardData.hoje.total++;
+            
+            atualizarDashboard();
+            atualizarEstatisticasMes();
+            atualizarGraficos();
+            salvarDadosLocais();
+            
+            if (automatico) {
+                adicionarLog(`✅ Ativação ${tipo.toUpperCase()} automática`);
+            }
+            
+            mostrarNotificacao(`Ativação ${tipo === 'verde' ? 'VERDE' : 'VERMELHA'} registrada`, 'success');
+        }
+        
+        function processarContagemAutomatica(verde, vermelho) {
+            const diferencaVerde = verde - dashboardData.verde;
+            const diferencaVermelho = vermelho - dashboardData.vermelho;
+            
+            for (let i = 0; i < diferencaVerde; i++) {
+                registrarAtivacao('verde', true);
+            }
+            for (let i = 0; i < diferencaVermelho; i++) {
+                registrarAtivacao('vermelho', true);
+            }
+            
+            document.getElementById('verdeContador').textContent = verde;
+            document.getElementById('vermelhoContador').textContent = vermelho;
+            
+            dashboardData.verde = verde;
+            dashboardData.vermelho = vermelho;
+            dashboardData.total = verde + vermelho;
+            
+            dashboardData.hoje.verde = verde;
+            dashboardData.hoje.vermelho = vermelho;
+            dashboardData.hoje.total = dashboardData.total;
+            
+            atualizarDashboard();
+            atualizarEstatisticasMes();
+            atualizarGraficos();
+            salvarDadosLocais();
+            
+            adicionarLog(`📊 Contagem automática: Verde=${verde}, Vermelho=${vermelho}`);
+        }
+        
+        function atualizarDadosControle(data) {
+            if (data.master !== undefined) {
+                isMasterOn = data.master === 1 || data.master === true;
+                const status = document.getElementById('masterStatus');
+                status.textContent = isMasterOn ? 'ON' : 'OFF';
+                status.style.color = isMasterOn ? '#10b981' : '#ef4444';
+            }
+            
+            if (data.verde !== undefined) {
+                document.getElementById('verdeContador').textContent = data.verde;
+                document.getElementById('verdeAtual').textContent = data.verde;
+                
+                const diferencaVerde = data.verde - dashboardData.verde;
+                if (diferencaVerde > 0) {
+                    for (let i = 0; i < diferencaVerde; i++) {
+                        registrarAtivacao('verde', isMasterOn);
+                    }
+                }
+            }
+            
+            if (data.vermelho !== undefined) {
+                document.getElementById('vermelhoContador').textContent = data.vermelho;
+                document.getElementById('vermelhoAtual').textContent = data.vermelho;
+                
+                const diferencaVermelho = data.vermelho - dashboardData.vermelho;
+                if (diferencaVermelho > 0) {
+                    for (let i = 0; i < diferencaVermelho; i++) {
+                        registrarAtivacao('vermelho', isMasterOn);
+                    }
+                }
+            }
+            
+            if (data.velocidade !== undefined) {
+                document.getElementById('velocidadeValue').textContent = data.velocidade;
+                document.getElementById('velocidadeSlider').value = data.velocidade;
+            }
+            
+            if (data.sensor !== undefined) {
+                document.getElementById('sensorStatus').textContent = data.sensor ? 'ON' : 'OFF';
+                document.getElementById('sensorStatus').style.color = data.sensor ? '#10b981' : '#ef4444';
+            }
+            
+            const total = (data.verde || 0) + (data.vermelho || 0);
+            document.getElementById('totalContador').textContent = total;
+        }
+        
+        function atualizarContadores(data) {
+            if (data.verde !== undefined) {
+                const diferencaVerde = data.verde - dashboardData.verde;
+                if (diferencaVerde > 0) {
+                    for (let i = 0; i < diferencaVerde; i++) {
+                        registrarAtivacao('verde', true);
+                    }
+                }
+                
+                document.getElementById('verdeContador').textContent = data.verde;
+                document.getElementById('verdeAtual').textContent = data.verde;
+                dashboardData.verde = data.verde;
+            }
+            
+            if (data.vermelho !== undefined) {
+                const diferencaVermelho = data.vermelho - dashboardData.vermelho;
+                if (diferencaVermelho > 0) {
+                    for (let i = 0; i < diferencaVermelho; i++) {
+                        registrarAtivacao('vermelho', true);
+                    }
+                }
+                
+                document.getElementById('vermelhoContador').textContent = data.vermelho;
+                document.getElementById('vermelhoAtual').textContent = data.vermelho;
+                dashboardData.vermelho = data.vermelho;
+            }
+            
+            const total = (data.verde || 0) + (data.vermelho || 0);
+            document.getElementById('totalContador').textContent = total;
+            dashboardData.total = total;
+            
+            dashboardData.hoje.verde = dashboardData.verde;
+            dashboardData.hoje.vermelho = dashboardData.vermelho;
+            dashboardData.hoje.total = dashboardData.total;
+            
+            atualizarDashboard();
+            atualizarEstatisticasMes();
+            atualizarGraficos();
+            salvarDadosLocais();
+            
+            adicionarLog(`🔄 Contadores atualizados: Total=${total}`);
+        }
+
+        function atualizarDadosDashboard(data) {
+            if (data.verde !== undefined) {
+                dashboardData.verde = data.verde;
+            }
+            
+            if (data.vermelho !== undefined) {
+                dashboardData.vermelho = data.vermelho;
+            }
+            
+            dashboardData.total = dashboardData.verde + dashboardData.vermelho;
+            
+            dashboardData.hoje.verde = dashboardData.verde;
+            dashboardData.hoje.vermelho = dashboardData.vermelho;
+            dashboardData.hoje.total = dashboardData.total;
+            
+            atualizarDashboard();
+            atualizarEstatisticasMes();
+            atualizarGraficos();
+            salvarDadosLocais();
+        }
+        
+        function atualizarDashboard() {
+            const elementos = [
+                { id: 'totalDashboard', value: dashboardData.total },
+                { id: 'verdeDashboard', value: dashboardData.verde },
+                { id: 'vermelhoDashboard', value: dashboardData.vermelho },
+                { id: 'resetsDashboard', value: dashboardData.resets },
+                { id: 'totalContador', value: dashboardData.total },
+                { id: 'verdeContador', value: dashboardData.verde },
+                { id: 'vermelhoContador', value: dashboardData.vermelho },
+                { id: 'verdeAtual', value: dashboardData.verde },
+                { id: 'vermelhoAtual', value: dashboardData.vermelho }
+            ];
+            
+            elementos.forEach(item => {
+                const element = document.getElementById(item.id);
+                if (element) {
+                    element.textContent = item.value;
+                }
+            });
+            
+            document.getElementById('modalTotal').textContent = dashboardData.total;
+            document.getElementById('modalVerde').textContent = dashboardData.verde;
+            document.getElementById('modalVermelho').textContent = dashboardData.vermelho;
+        }
+        
+        function atualizarEstatisticasMes() {
+            const hoje = new Date();
+            const diaMes = hoje.getDate();
+            const mesAtual = hoje.getMonth();
+            const anoAtual = hoje.getFullYear();
+            
+            document.getElementById('hojeTotal').textContent = dashboardData.hoje.total;
+            
+            const diasNoMes = new Date(anoAtual, mesAtual + 1, 0).getDate();
+            const mediaDia = Math.round(dashboardData.total / Math.max(1, diaMes));
+            document.getElementById('mediaDia').textContent = mediaDia;
+            
+            let totalMes = dashboardData.total;
+            let recordeMes = dashboardData.total;
+            
+            if (dashboardData.historicoMensal && dashboardData.historicoMensal[mesAtual]) {
+                totalMes += dashboardData.historicoMensal[mesAtual].total || 0;
+                recordeMes = Math.max(recordeMes, dashboardData.historicoMensal[mesAtual].recorde || 0);
+            }
+            
+            document.getElementById('mesAtual').textContent = totalMes;
+            document.getElementById('recordeMes').textContent = recordeMes;
+            document.getElementById('mediaMes').textContent = Math.round(totalMes / Math.max(1, diaMes));
+            
+            const mesPassadoTotal = Math.floor(Math.random() * 500) + 100;
+            document.getElementById('mesPassado').textContent = mesPassadoTotal;
+            
+            const ontemTotal = Math.floor(Math.random() * 50) + 10;
+            document.getElementById('ontemTotal').textContent = ontemTotal;
+            
+            const recordeDia = Math.max(dashboardData.hoje.total, Math.floor(Math.random() * 100) + 20);
+            document.getElementById('recordeDia').textContent = recordeDia;
+        }
+        
+        function solicitarDadosESP() {
+            if (modoSimulado) {
+                enviarStatusSimulado();
+                mostrarNotificacao('Dados do simulador atualizados!', 'info');
+            } else if (ws && ws.readyState === WebSocket.OPEN) {
+                enviarComando('GET_STATUS', 1);
+                mostrarNotificacao('Solicitando dados do ESP32...', 'info');
+            } else {
+                mostrarNotificacao('Conecte ao ESP32 primeiro', 'error');
+            }
+        }
+        
+        function sincronizarContadores() {
+            const verde = parseInt(document.getElementById('verdeContador').textContent) || 0;
+            const vermelho = parseInt(document.getElementById('vermelhoContador').textContent) || 0;
+            
+            dashboardData.verde = verde;
+            dashboardData.vermelho = vermelho;
+            dashboardData.total = verde + vermelho;
+            
+            atualizarDashboard();
+            atualizarEstatisticasMes();
+            atualizarGraficos();
+            salvarDadosLocais();
+            
+            mostrarNotificacao('Contadores sincronizados!', 'success');
+            adicionarLog(`🔄 Contadores sincronizados: Verde=${verde}, Vermelho=${vermelho}`);
+        }
+
+        // ========== GRÁFICOS ==========
+        function atualizarGraficos() {
+            if (chartSemana) {
+                const hoje = new Date().getDay();
+                chartSemana.data.datasets[0].data[hoje] = dashboardData.verde;
+                chartSemana.data.datasets[1].data[hoje] = dashboardData.vermelho;
+                chartSemana.update('none');
+            }
+            
+            if (chartMes) {
+                const hoje = new Date();
+                const diaAtual = hoje.getDate() - 1;
+                if (chartMes.data.datasets[0].data[diaAtual] !== undefined) {
+                    chartMes.data.datasets[0].data[diaAtual] = dashboardData.verde;
+                    chartMes.data.datasets[1].data[diaAtual] = dashboardData.vermelho;
+                    chartMes.update('none');
+                }
+            }
+        }
+        
+        function inicializarGraficoSemana() {
+            const ctx = document.getElementById('graficoSemana').getContext('2d');
+            
+            const diasSemana = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            const hoje = new Date().getDay();
+            
+            const dadosVerde = [];
+            const dadosVermelho = [];
+            
+            for (let i = 0; i < 7; i++) {
+                dadosVerde.push(Math.floor(Math.random() * 50) + 10);
+                dadosVermelho.push(Math.floor(Math.random() * 40) + 5);
+            }
+            
+            dadosVerde[hoje] = dashboardData.verde;
+            dadosVermelho[hoje] = dashboardData.vermelho;
+            
+            chartSemana = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: diasSemana,
+                    datasets: [
+                        {
+                            label: 'Verde',
+                            data: dadosVerde,
+                            backgroundColor: 'rgba(16, 185, 129, 0.7)',
+                            borderColor: 'rgb(16, 185, 129)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Vermelho',
+                            data: dadosVermelho,
+                            backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                            borderColor: 'rgb(239, 68, 68)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#94a3b8'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#e2e8f0'
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e2e8f0'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleColor: '#e2e8f0',
+                            bodyColor: '#e2e8f0',
+                            borderColor: '#475569',
+                            borderWidth: 1
+                        }
+                    }
+                }
+            });
+        }
+        
+        function atualizarGraficoSemana() {
+            if (chartSemana) {
+                const hoje = new Date().getDay();
+                
+                chartSemana.data.datasets[0].data[hoje] = dashboardData.verde;
+                chartSemana.data.datasets[1].data[hoje] = dashboardData.vermelho;
+                
+                chartSemana.update();
+                mostrarNotificacao('Gráfico da semana atualizado!', 'success');
+            }
+        }
+
+        function inicializarGraficoMes() {
+            const ctx = document.getElementById('graficoMes').getContext('2d');
+            
+            const hoje = new Date();
+            const diasNoMes = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0).getDate();
+            const diaAtual = hoje.getDate();
+            
+            const labels = [];
+            for (let i = 1; i <= diasNoMes; i++) {
+                labels.push(i.toString());
+            }
+            
+            const dadosVerde = new Array(diasNoMes).fill(0);
+            const dadosVermelho = new Array(diasNoMes).fill(0);
+            
+            for (let i = 0; i < diasNoMes; i++) {
+                if (i < diaAtual - 1) {
+                    dadosVerde[i] = Math.floor(Math.random() * 30) + 5;
+                    dadosVermelho[i] = Math.floor(Math.random() * 25) + 3;
+                } else if (i === diaAtual - 1) {
+                    dadosVerde[i] = dashboardData.verde;
+                    dadosVermelho[i] = dashboardData.vermelho;
+                }
+            }
+            
+            chartMes = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Verde',
+                            data: dadosVerde,
+                            borderColor: 'rgb(16, 185, 129)',
+                            backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Vermelho',
+                            data: dadosVermelho,
+                            borderColor: 'rgb(239, 68, 68)',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#94a3b8'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#e2e8f0',
+                                maxTicksLimit: 15
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e2e8f0'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleColor: '#e2e8f0',
+                            bodyColor: '#e2e8f0',
+                            borderColor: '#475569',
+                            borderWidth: 1
+                        }
+                    }
+                }
+            });
+        }
+        
+        function atualizarGraficoMes() {
+            if (chartMes) {
+                const hoje = new Date();
+                const diaAtual = hoje.getDate() - 1;
+                
+                chartMes.data.datasets[0].data[diaAtual] = dashboardData.verde;
+                chartMes.data.datasets[1].data[diaAtual] = dashboardData.vermelho;
+                
+                chartMes.update();
+                mostrarNotificacao('Gráfico do mês atualizado!', 'success');
+            }
+        }
+        
+        function carregarDadosMensais() {
+            try {
+                const dados = localStorage.getItem('cromaline_mensal');
+                if (dados) {
+                    dashboardData.historicoMensal = JSON.parse(dados);
+                }
+            } catch (e) {
+                console.error('Erro ao carregar dados mensais:', e);
+            }
+        }
+
+        // ========== HISTÓRICO DE RESETS ==========
+        function carregarHistorico() {
+            historicoResets = JSON.parse(localStorage.getItem('cromaline_historico') || '[]');
+            dashboardData.resets = historicoResets.length;
+            
+            atualizarHistoricoDisplay();
+            atualizarDashboard();
+        }
+        
+        function atualizarHistoricoDisplay() {
+            const historyList = document.getElementById('historyList');
+            
+            if (!historicoResets || historicoResets.length === 0) {
+                historyList.innerHTML = `
+                    <div class="history-item">
+                        <div class="history-info">
+                            <h4>Nenhum reset realizado ainda</h4>
+                            <p>Os resets aparecerão aqui quando forem realizados</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            historicoResets.forEach((item, index) => {
+                const data = new Date(item.timestamp);
+                const dataFormatada = data.toLocaleDateString('pt-BR');
+                const horaFormatada = data.toLocaleTimeString('pt-BR', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                
+                html += `
+                    <div class="history-item">
+                        <div class="history-info">
+                            <h4>Reset #${historicoResets.length - index}</h4>
+                            <div class="history-stats">
+                                <span style="color: #10b981;">Verde: ${item.verde}</span>
+                                <span style="color: #ef4444;">Vermelho: ${item.vermelho}</span>
+                                <span>Total: ${item.total}</span>
+                            </div>
+                        </div>
+                        <div class="history-time">
+                            ${dataFormatada} às ${horaFormatada}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            historyList.innerHTML = html;
+        }
+        
+        function adicionarResetAoHistorico() {
+            const resetData = {
+                timestamp: new Date().toISOString(),
+                verde: dashboardData.verde,
+                vermelho: dashboardData.vermelho,
+                total: dashboardData.total
+            };
+            
+            historicoResets.unshift(resetData);
+            
+            if (historicoResets.length > 50) {
+                historicoResets.pop();
+            }
+            
+            dashboardData.resets = historicoResets.length;
+            
+            localStorage.setItem('cromaline_historico', JSON.stringify(historicoResets));
+            
+            atualizarHistoricoDisplay();
+            atualizarDashboard();
+            
+            mostrarNotificacao(`Reset #${dashboardData.resets} salvo no histórico!`, 'success');
+        }
+        
+        function limparHistorico() {
+            if (confirm('Tem certeza que deseja limpar todo o histórico de resets? Esta ação não pode ser desfeita.')) {
+                historicoResets = [];
+                localStorage.removeItem('cromaline_historico');
+                dashboardData.resets = 0;
+                
+                atualizarHistoricoDisplay();
+                atualizarDashboard();
+                mostrarNotificacao('Histórico limpo com sucesso!', 'success');
+            }
+        }
+
+        // ========== RESET DE DADOS ==========
+        function mostrarModalReset() {
+            document.getElementById('resetModal').style.display = 'flex';
+        }
+        
+        function fecharModalReset() {
+            document.getElementById('resetModal').style.display = 'none';
+        }
+        
+        function confirmarReset() {
+            adicionarResetAoHistorico();
+            
+            dashboardData = {
+                verde: 0,
+                vermelho: 0,
+                total: 0,
+                resets: dashboardData.resets
+            };
+            
+            if (modoSimulado) {
+                simuladorESP32.verde = 0;
+                simuladorESP32.vermelho = 0;
+                simuladorESP32.total = 0;
+                
+                document.getElementById('verdeContador').textContent = '0';
+                document.getElementById('vermelhoContador').textContent = '0';
+                document.getElementById('totalContador').textContent = '0';
+            }
+            
+            salvarDadosLocais();
+            atualizarDashboard();
+            fecharModalReset();
+            mostrarNotificacao('Dados resetados com sucesso!', 'success');
+        }
+        
+        // ========== LOCALSTORAGE ==========
+        function salvarDadosLocais() {
+            const data = {
+                dashboardData: dashboardData,
+                ultimaAtualizacao: new Date().toISOString()
+            };
+            
+            localStorage.setItem('cromaline_dashboard', JSON.stringify(data));
+        }
+        
+        function carregarDadosLocais() {
+            try {
+                const data = localStorage.getItem('cromaline_dashboard');
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    dashboardData = parsed.dashboardData || dashboardData;
+                }
+            } catch (e) {
+                console.error('Erro ao carregar dados locais:', e);
+            }
+            
+            atualizarDashboard();
+        }
+
+        // ========== UTILITÁRIOS ==========
+        function mostrarNotificacao(mensagem, tipo = 'info') {
+            const notificacao = document.createElement('div');
+            notificacao.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 8px;
+                color: white;
+                font-weight: 500;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            `;
+            
+            const cores = {
+                success: '#10b981',
+                error: '#ef4444',
+                warning: '#f59e0b',
+                info: '#3b82f6'
+            };
+            
+            notificacao.style.background = cores[tipo] || cores.info;
+            notificacao.textContent = mensagem;
+            
+            document.body.appendChild(notificacao);
+            
+            setTimeout(() => {
+                notificacao.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notificacao.parentNode) {
+                        notificacao.parentNode.removeChild(notificacao);
+                    }
+                }, 300);
+            }, 3000);
+            
+            if (!document.getElementById('notificacao-animations')) {
+                const style = document.createElement('style');
+                style.id = 'notificacao-animations';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Salvar IP quando alterado
+        document.getElementById('espIpDashboard')?.addEventListener('change', function() {
+            localStorage.setItem('cromaline_ip', this.value);
+        });
+    </script>
+</body>
+</html>
+
